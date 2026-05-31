@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Minimalist Light Mode Architecture */
+  --background: #f8fafc;       /* Very soft cool-gray canvas */
+  --foreground: #0f172a;       /* Deep slate for crisp typography */
+  
+  --card: #ffffff;             /* Pure white cards */
+  --card-foreground: #0f172a;
+  --card-glass: rgba(255, 255, 255, 0.95);
+  
+  --primary: #0ea5e9;          /* Bright Cerulean Blue accent */
+  --primary-foreground: #ffffff;
+  
+  --secondary: #f1f5f9;        /* Soft gray for secondary elements */
+  --secondary-foreground: #0f172a;
+
+  --border: #e2e8f0;           /* Clean, subtle borders */
+  --border-glass: rgba(226, 232, 240, 0.6);
+
+  --radius: 1rem;              /* Slightly softer corners */
 }
 
-@theme inline {
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-card-glass: var(--card-glass);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-border: var(--border);
+  --color-border-glass: var(--border-glass);
+  --radius-xl: var(--radius);
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  
+  /* Subtle mesh/gradient mesh to make white cards pop */
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(14, 165, 233, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.03) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+.glass-panel {
+  background-color: var(--card-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  /* Elegant, soft drop shadow instead of heavy borders */
+  box-shadow: 0 10px 40px -10px rgba(0,0,0,0.05);
+}
+
+/* Modal Backdrops should be lighter and frosted */
+.modal-backdrop {
+  background-color: rgba(248, 250, 252, 0.8);
+  backdrop-filter: blur(8px);
 }
